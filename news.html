@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Specifies UTF-8 character encoding for proper text rendering -->
+    <meta charset="UTF-8">
+    <!-- Ensures responsive design for mobile and desktop devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Sets the page title displayed in the browser tab -->
+    <title>John Doe - Portfolio</title>
+    <!-- Imports Poppins font from Google Fonts for consistent typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Includes Tailwind CSS via CDN for utility-based styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Includes Axios for making HTTP requests to the Django API -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Links to a custom stylesheet for additional styling (if needed) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Placeholder for navbar, can be populated dynamically or statically -->
+    <div id="navbar-placeholder"></div>
+    
+    <!-- News section with responsive padding for different screen sizes -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <!-- Section heading with large, bold text and margin for spacing -->
+        <h2 class="text-4xl font-bold text-gray-800 mb-8 news">News</h2>
+        
+        <!-- Container for the main news card, centered with max-width -->
+        <div class="max-w-4xl mx-auto mb-8">
+            <!-- Main news card with styling for background, border, shadow, and hover effect -->
+            <div id="main-news" class="bg-white rounded-lg border border-gray-200 p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+                <!-- Title element for the main news item, with ID for JavaScript targeting -->
+                <h3 id="main-title" class="text-2xl font-bold mb-2 text-gray-800"></h3>
+                <!-- Description paragraph for the main news, styled with gray text -->
+                <p id="main-description" class="text-gray-600 mb-4"></p>
+                <!-- Date paragraph for the main news, styled with smaller, lighter text -->
+                <p id="main-date" class="text-sm text-gray-500"></p>
+            </div>
+        </div>
+        
+      
+        <!-- Grid container for secondary news cards, responsive 1 or 2 columns -->
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6" id="secondary-news">
+            <!-- Secondary news cards will be populated dynamically by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Placeholder for footer, can be populated dynamically or statically -->
+    <div id="footer-placeholder"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Async function to fetch news data from Django API
+        async function fetchNews() {
+            try {
+                // Log to console to track when the API call starts
+                console.log('Fetching news from API...');
+                // Use Axios to make a GET request to the Django API endpoint
+                const response = await axios.get('http://127.0.0.1:8000/api/news/');
+                // Extract the JSON data from the API response
+                const newsData = response.data;
+                // Log the full API response for debugging (visible in browser DevTools)
+                console.log('API Response:', newsData);
+
+                // Check if the response is an array and contains at least one item
+                if (Array.isArray(newsData) && newsData.length > 0) {
+                    // Get the first news item for the main news card
+                    const firstNews = newsData[0];
+                    // Select DOM elements for the main news card using their IDs
+                    const mainTitle = document.getElementById('main-title');
+                    const mainDescription = document.getElementById('main-description');
+                    const mainDate = document.getElementById('main-date');
+
+                    // Set the main news title, with a fallback if undefined
+                    mainTitle.textContent = firstNews.title || 'Untitled News';
+                    // Set the main news description, with a fallback if undefined
+                    mainDescription.textContent = firstNews.description || 'No description available.';
+                    // Parse the Django DateTimeField into a JavaScript Date object
+                    const date = new Date(firstNews.date);
+                    // Format the date with year, full month, day, and time
+                    mainDate.textContent = date.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    // Get the container for secondary news cards
+                    const secondaryNews = document.getElementById('secondary-news');
+                    // Clear any existing secondary news cards to prevent duplicates
+                    secondaryNews.innerHTML = '';
+
+                    // Loop through news items (skip the first one used in main card)
+                    newsData.slice(1).forEach(news => {
+                        // Create a new div for each secondary news card
+                        const newsCard = document.createElement('div');
+                        // Apply Tailwind classes for consistent card styling
+                        newsCard.className = 'bg-white rounded-lg border border-gray-200 p-6 shadow-md hover:shadow-lg transition-shadow duration-300';
+                        
+                        // Get description, truncate to 150 characters if too long
+                        let cardDescription = news.description || 'No description.';
+                        if (cardDescription.length > 150) {
+                            cardDescription = cardDescription.substring(0, 150) + '...';
+                        }
+                        
+                        // Parse the date for this news item
+                        const cardDate = new Date(news.date);
+                        // Create card HTML with title, description, and formatted date
+                        newsCard.innerHTML = `
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">${news.title || 'Untitled'}</h3>
+                            <p class="text-gray-600 mb-4">${cardDescription}</p>
+                            <p class="text-sm text-gray-500">${cardDate.toLocaleDateString('en-US', { 
+                                year: 'numeric', 
+                                month: 'short', 
+                                day: 'numeric'
+                            })}</p>
+                        `;
+                        // Append the card to the secondary news grid
+                        secondaryNews.appendChild(newsCard);
+                    });
+
+                    // Log success to confirm news was populated
+                    console.log('News populated successfully!');
+                } else {
+                    // Handle case where API returns no data or an empty array
+                    console.warn('No news data received');
+                    showError('No news articles available at the moment.');
+                }
+            } catch (error) {
+                // Catch any errors during API request (e.g., network, CORS)
+                console.error('Error fetching news:', error);
+                // Log additional error details if available
+                if (error.response) {
+                    console.error('Response status:', error.response.status);
+                    console.error('Response data:', error.response.data);
+                }
+                // Display error message to the user
+                showError(`Failed to load news: ${error.message}. Please try again.`);
+            }
+        }
+
+        // Function to display error messages in the main news card
+        function showError(message) {
+            // Get the main news container
+            const mainNews = document.getElementById('main-news');
+            // Replace content with error message HTML
+            mainNews.innerHTML = `
+                <h3 class="text-2xl font-bold mb-2 text-red-600">Error</h3>
+                <p class="text-gray-600 mb-4">${message}</p>
+                <p class="text-sm text-gray-500">Please check your connection or refresh.</p>
+            `;
+        }
+
+        // Run fetchNews when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', fetchNews);
+
+        // Run fetchNews when the refresh button is clicked
+        document.getElementById('click_me').addEventListener('click', () => {
+            console.log('Button clicked - refetching news');
+            fetchNews();
+        });
+    </script>
+</body>
+</html>

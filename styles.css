@@ -1,0 +1,180 @@
+/* 
+* Portfolio Website Styles
+* Custom CSS for navigation, hero section, skills, and footer
+*/
+
+/* Import Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Hide Tailwind config script element from displaying on page */
+script[tailwind-config] {
+    display: none;
+}
+
+/* Custom color classes for consistent theming */
+.text-darker-gray {
+    color: #1f2937; /* Dark gray color for text */
+}
+
+.text-dark-gray {
+    color: #333333; /* Medium dark gray for text */
+}
+
+.text-indigo-accent {
+    color: #4f46e5; /* Indigo accent color for text */
+}
+
+.bg-indigo-accent {
+    background-color: #4f46e5; /* Indigo accent color for backgrounds */
+}
+
+/* Hover effect for indigo text */
+.hover\:text-indigo-accent:hover {
+    color: #4f46e5; /* Change to indigo on hover */
+}
+
+/* Navigation link styles */
+.nav-link {
+    color: #333333; /* Default text color */
+    font-weight: 500; /* Medium font weight */
+    transition: color 0.3s ease-in-out; /* Smooth color transition */
+}
+
+/* Navigation link hover effect */
+.nav-link:hover {
+    color: #4f46e5; /* Change to indigo on hover */
+}
+
+/* Active navigation link style */
+.nav-link.active {
+    color: #4f46e5; /* Indigo color for active link */
+}
+
+/* Mobile navigation link styles */
+.mobile-nav-link {
+    display: block; /* Block display for full width */
+    padding: 0.5rem 1rem; /* Padding for touch targets */
+    border-radius: 0.375rem; /* Rounded corners */
+    color: #333333; /* Text color */
+    font-weight: 500; /* Medium font weight */
+    transition: all 0.3s ease-in-out; /* Smooth transition for all properties */
+}
+
+/* Mobile navigation link hover effect */
+.mobile-nav-link:hover {
+    color: #4f46e5; /* Change to indigo on hover */
+    background-color: #f3f4f6; /* Light gray background on hover */
+}
+
+/* Active mobile navigation link style */
+.mobile-nav-link.active {
+    color: #4f46e5; /* Indigo color for active link */
+    background-color: #f3f4f6; /* Light gray background for active link */
+}
+
+/* Mobile menu animation styles */
+.mobile-menu {
+  transition: all 0.3s ease-in-out;
+  max-height: 0;
+  overflow: hidden;
+}
+.mobile-menu.open {
+  max-height: 500px;
+}
+/* Hero section gradient background */
+.hero-gradient {
+    background: linear-gradient(90deg, #34d399 0%, #3b82f6 100%); /* Green to blue gradient */
+}
+
+/* Portfolio button styles */
+.btn-portfolio {
+    transition: all 0.3s ease; /* Smooth transition for all properties */
+}
+
+/* Portfolio button hover effects */
+.btn-portfolio:hover {
+    transform: translateY(-2px); /* Lift effect on hover */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2); /* Shadow on hover */
+    background-color: #4f46e5; /* Change to indigo background on hover */
+    color: #ffffff; /* Change to white text on hover */
+}
+
+/* Skill card styles */
+.skill-card {
+    transition: all 0.3s ease; /* Smooth transition for all properties */
+}
+
+/* Skill card hover effects */
+.skill-card:hover {
+    transform: scale(1.05); /* Scale up slightly on hover */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Enhanced shadow on hover */
+}
+
+/* Footer styles */
+footer {
+    background-color: #1f2937; /* Dark background matching the logo color */
+}
+
+/* Apply Poppins font family to entire document */
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Profile image styling */
+.profile-img {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* i use this to handle the news page h2 tag */
+@media screen and (min-width: 1024px) {
+.news{
+    margin-top: 50px;
+    padding: 30px;
+    margin-left: 190px;
+    margin-bottom: 30px;
+    
+}
+}
+
+.news{
+    margin-top: 50px;
+    padding-left: 2px;
+    padding-bottom: 20px;
+    
+}
+
+.contact-section{
+   margin-top: 100px; 
+   margin-bottom: 100px;
+
+}
+
+
+ .news-card {
+            transition: all 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+
+    
+@media screen and (min-width: 600px) {
+
+    .news{
+    margin-top: 50px;
+    padding-left: 2px;
+    padding-bottom: 20px;
+    
+}
+
+}
